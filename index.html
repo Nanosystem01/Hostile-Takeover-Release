@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostile Takeover — Play</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+:root{color-scheme:dark;--bg:#10171a;--panel:#182326;--line:#314247;--text:#ecf1ef;--muted:#a7b5b6;--accent:#9ed7b7;--warning:#f3c17a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at top,#233239 0%,var(--bg) 65%);min-height:100vh}main{max-width:850px;margin:auto;padding:clamp(24px,6vw,70px) 22px}h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.045em;line-height:1;margin:0 0 22px;font-weight:780}p{margin:0 0 14px}header p{max-width:600px;color:var(--muted);font-size:1.15rem}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:40px 0 26px}.channel{display:flex;flex-direction:column;padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-height:240px}.channel h2{font-size:1.55rem;line-height:1.15;margin:0 0 6px}.version{font-size:.9rem;font-weight:650;color:var(--accent)}.experimental .version{color:var(--warning)}.channel p{color:var(--muted);margin:14px 0 24px;flex-grow:1}a.play{color:#10201a;background:var(--accent);text-decoration:none;border-radius:7px;padding:12px 16px;text-align:center;font-weight:700}.experimental a.play{background:#d1dadd;color:#172124}a.play:focus-visible{outline:3px solid white;outline-offset:4px}a.play:hover{filter:brightness(1.08)}footer{font-size:.9rem;color:var(--muted)}footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Hostile Takeover</h1>
+<p>Private playtest. You need the password you were given to play.</p>
+</header>
+<section aria-label="Choose a playtest build">
+<article class="channel">
+<h2>Stable</h2>
+<div class="version" data-channel="stable">Desktop v0.7.31</div>
+<p>The previously released build. Choose this for the familiar playtest experience.</p>
+<a class="play" href="./stable/" target="_blank" rel="noopener">Play stable</a>
+</article>
+<article class="channel experimental">
+<h2>Experimental</h2>
+<div class="version" data-channel="experimental">Desktop v0.7.35</div>
+<p>The reviewed development candidate. Try new fixes and mechanics; unexpected bugs are possible.</p>
+<a class="play" href="./experimental/" target="_blank" rel="noopener">Play experimental</a>
+</article>
+</section>
+<footer><p>Desktop browser game. Each link opens a new tab, leaving your current match alone. <a href="./manifest.json">Release checksums</a>.</p></footer>
+</main>
+</body>
+</html>

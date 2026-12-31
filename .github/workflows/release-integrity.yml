@@ -1,0 +1,48 @@
+name: Release integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-integrity-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify channel paths, versions, and bytes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          manifest = json.loads(pathlib.Path("manifest.json").read_text())
+          assert manifest["schema"] == 2
+          assert set(manifest["channels"]) == {"stable", "experimental"}
+          launcher = pathlib.Path("index.html").read_text()
+          readme = pathlib.Path("README.md").read_text()
+          permitted = {"index.html", "README.md", "manifest.json", ".nojekyll", ".github/workflows/release-integrity.yml"}
+          for name, entry in manifest["channels"].items():
+              expected = f"{name}/index.html"
+              assert entry["path"] == expected and entry["edition"] == "desktop"
+              assert re.fullmatch(r"\d+\.\d+\.\d+", entry["version"])
+              raw = pathlib.Path(expected).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == entry["pageSha256"], f"{name}: checksum mismatch"
+              assert re.fullmatch(r"[0-9a-f]{64}", entry["gameSha256"])
+              assert b"const LOCKED=" in raw and len(raw) > 100000, f"{name}: not a locked page"
+              for word in (b"GAME_VERSION", b"Command Core", b"extraction", b"<canvas"):
+                  assert word not in raw, f"{name}: readable game content found"
+              assert b"HTDev" not in raw, f"{name}: dev adapter found"
+              assert entry["version"].encode() in raw, f"{name}: version absent from game"
+              assert f'data-channel="{name}">Desktop v{entry["version"]}<' in launcher, f"{name}: launcher version mismatch"
+              assert f"v{entry['version']}" in readme, f"{name}: README version absent"
+              permitted.add(expected)
+              print(f"{name}: Desktop v{entry['version']} | {len(raw)} bytes | {entry['pageSha256']}")
+          tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().strip("\0").split("\0"))
+          assert tracked == permitted, f"Unexpected/missing release files: {tracked ^ permitted}"
+          PY

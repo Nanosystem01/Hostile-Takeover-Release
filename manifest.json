@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "channels": {
+    "stable": {
+      "version": "0.7.31",
+      "edition": "desktop",
+      "path": "stable/index.html",
+      "gameSha256": "82e8421f24d59be32aeb83b075c6e5af660e7e9113b47edcaf6e3ba12bc47b62",
+      "pageSha256": "c9f56c9428557940a7413f72bc9e8206de98b9315c126d72eb1842e9641171d5"
+    },
+    "experimental": {
+      "version": "0.7.35",
+      "edition": "desktop",
+      "path": "experimental/index.html",
+      "gameSha256": "8d6f542ea4d04865d6fe49e009a784b275c4c2ed82f0b37f36fd9bd1c3d1be5b",
+      "pageSha256": "bf6d0142f2c0a8166f4598a0ebe6b6eafc98dea82aef0cbc74859a8f79421267"
+    }
+  }
+}
