@@ -6,14 +6,14 @@
       "edition": "desktop",
       "path": "stable/index.html",
       "gameSha256": "82e8421f24d59be32aeb83b075c6e5af660e7e9113b47edcaf6e3ba12bc47b62",
-      "pageSha256": "c9f56c9428557940a7413f72bc9e8206de98b9315c126d72eb1842e9641171d5"
+      "pageSha256": "c7aa44eb3f7e7ef9978e41ad94cf1e1dcb65779e0687eb1cbcfd61cfa0aa34b9"
     },
     "experimental": {
-      "version": "0.7.35",
+      "version": "0.7.36",
       "edition": "desktop",
       "path": "experimental/index.html",
-      "gameSha256": "8d6f542ea4d04865d6fe49e009a784b275c4c2ed82f0b37f36fd9bd1c3d1be5b",
-      "pageSha256": "bf6d0142f2c0a8166f4598a0ebe6b6eafc98dea82aef0cbc74859a8f79421267"
+      "gameSha256": "8e47e8a42fa781249e62755b040862ff56647358d17b4b0d894ed52d80db2e92",
+      "pageSha256": "7fb289f8d9d975ab2fbcfc9b9913b2037da8de9a62adb2188c37d02f67d6699d"
     }
   }
 }
