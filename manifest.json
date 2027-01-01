@@ -9,11 +9,11 @@
       "pageSha256": "c7aa44eb3f7e7ef9978e41ad94cf1e1dcb65779e0687eb1cbcfd61cfa0aa34b9"
     },
     "experimental": {
-      "version": "0.7.41",
+      "version": "0.7.42",
       "edition": "desktop",
       "path": "experimental/index.html",
-      "gameSha256": "54e98eb11af4d4d4f240c4620bbdf75fe7f5e705ac26f91ea12171cf57d5267a",
-      "pageSha256": "b7acfdddd2adc9259a088b644806ead04c808fe25357335f021770e56a6c2d45"
+      "gameSha256": "da42724084cad4eecf11e53ce8f9081f2cecd0d3f0db796015756502986b86c7",
+      "pageSha256": "eb88e6e3550106382d694ccf6008a961e9769ab436126b730c4851e3862aa4c3"
     }
   }
 }
